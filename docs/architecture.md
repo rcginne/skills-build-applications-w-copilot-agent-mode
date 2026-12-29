@@ -45,3 +45,7 @@ Run these checks after implementation. A failure identifies a regression in the 
 - Frontend command: `npm test --prefix octofit-tracker/frontend` — a capability does not request or render its API data, or its loading, empty, or error state is inaccessible or missing.
 - Backend build command: `npm run build --prefix octofit-tracker/backend` — backend TypeScript has a type-checking error.
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend` — frontend TypeScript or production bundling fails.
+
+## Final verification
+
+Before merging, run `node .github/scripts/grade-step.mjs step5-final`. It checks the architecture, data, API, and presentation contracts, runs their tests, and builds both tiers.
