@@ -1,29 +1,4 @@
-import { useEffect, useState } from 'react';
-import { getJson } from '../api/client.js';
 import { CapabilityCard } from './CapabilityCard.js';
-
-type Activity = { type: string; minutes: number; points: number };
-
 export default function Activities() {
-  const [activities, setActivities] = useState<Activity[] | null>(null);
-  const [error, setError] = useState('');
-  useEffect(() => {
-    getJson<{ activities: Activity[] }>('/api/activities')
-      .then((data) => setActivities(data.activities))
-      .catch((reason: unknown) => setError(reason instanceof Error ? reason.message : 'Unable to load activities'));
-  }, []);
-  return (
-    <CapabilityCard title="Activities" description="Track student activity minutes and points.">
-      {error ? <p role="alert">Unable to load activities: {error}</p> : null}
-      {!error && activities === null ? <p role="status">Loading activities...</p> : null}
-      {!error && activities?.length === 0 ? <p>No activities yet.</p> : null}
-      {!error && activities?.length ? (
-        <ul className="list-group">
-          {activities.map((activity, index) => (
-            <li className="list-group-item" key={index}>{activity.type} - {activity.minutes} minutes ({activity.points} points)</li>
-          ))}
-        </ul>
-      ) : null}
-    </CapabilityCard>
-  );
+  return <CapabilityCard title="Activities" description="Track student activity minutes and points." />;
 }
